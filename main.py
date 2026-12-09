@@ -135,6 +135,11 @@ def solve(data):
             j = line.find(b"E")
             if j >= 0:
                 e = base + row * w + j
+        if s < 0 or e < 0:
+            # Malformed maze (the brief guarantees one S and one E):
+            # answer -1 for this maze instead of failing the batch.
+            out.append("-1")
+            continue
         out.append(str(_solve_one(grid, w, s, e)))
     return ("\n".join(out) + "\n").encode()
 
